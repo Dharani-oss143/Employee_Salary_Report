@@ -1,0 +1,66 @@
+class Employee:
+  def __init__(self, emp_id, name, salary):
+    self.emp_id = emp_id
+    self.name = name
+    self.salary = salary
+  def calculate_salary(self):
+    return self.salary
+class Manager(Employee):
+  def __init__(self, emp_id, name, salary, bonus):
+    super().__init__(emp_id, name, salary)
+    self.bonus = bonus
+  def calculate_salary(self):
+    return self.salary + self.bonus
+class Developer(Employee):
+  def __init__(self, emp_id, name, salary, allowance):
+    super().__init__(emp_id, name, salary)
+    self.allowance = allowance
+  def calculate_salary(self):
+    return self.salary + self.allowance
+try:
+    emp_id = input("Enter Employee ID: ")
+    name = input("Enter Name: ")
+    salary = int(input("Enter Basic Salary: "))
+    role = input("Enter Role (Manager/Developer): ")
+    if role.lower() == "manager":
+      extra = int(input("Enter Bonus: "))
+      emp = Manager(emp_id, name, salary, extra)
+      label = "Bonus"
+    elif role.lower() == "developer":
+      extra = int(input("Enter Project Allowance: "))
+      emp = Developer(emp_id, name, salary, extra)
+      label = "Project Allowance"
+    else:
+      raise ValueError("Invalid Role")
+    total = emp.calculate_salary()
+    print("\nEmployee Salary Report")
+    print("----------------------------------------")
+    print("Employee ID: ", emp.emp_id)
+    print("Name: ", emp.name)
+    print("Role: ", role)
+    print("Basic Salary: ", emp.salary)
+    print(label, ": ", extra)
+    print("Total Salary: ", total)
+    with open("/tmp/salary.txt", "w") as file:
+        file.write("\nEmployee Salary Report\n")
+        file.write("--------------------------------\n")
+        file.write(f"Employee ID: {emp.emp_id}\n")
+        file.write(f"Name: {emp.name}\n")
+        file.write(f"Role: {role}\n")
+        file.write(f"Basic Salary: {emp.salary}\n")
+        file.write(f"Label: {extra}\n")
+        file.write(f"Total Salary: {total}\n")
+    print("\nSalary detail saved successfully.")
+except ValueError as e:
+    print("Invalid input: ", e)
+except Exception as e:
+    print("Error: ", e)
+print("\n===== SAVED EMPLOYEE REPORT =====")
+try:
+    with open("/tmp/salary.txt", "r") as file:
+        data = file.read()
+        print(data)
+except FileNotFoundError:
+    print("Salary Report Not Found!")
+except Exception as e:
+    print("Error:", e)
